@@ -51,6 +51,8 @@ function buildHtml({ includePwaLinks }) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F3EC" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15181C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -60,7 +62,7 @@ function buildHtml({ includePwaLinks }) {
   <meta name="format-detection" content="telephone=no" />
 ${iconTags}
   <title>Mind Over Mood — Local CBT Worksheet Studio</title>
-  <meta name="description" content="100% local, offline CBT worksheet studio based on Mind Over Mood, Second Edition, with guided situation prompts and native DOCX & PDF export." />
+  <meta name="description" content="Private local CBT worksheet tool." />
   <style>
 ${css}
   </style>
@@ -98,6 +100,7 @@ for (const outDir of [distDir, path.join(rootDir, 'docs')]) {
   }
 }
 fs.writeFileSync(path.join(rootDir, 'docs', '.nojekyll'), '', 'utf8');
+fs.writeFileSync(path.join(rootDir, 'docs', 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
 
 // Temp file for syntax checking
 fs.writeFileSync(path.join(distDir, '.bundle-check.js'), bundledJs, 'utf8');

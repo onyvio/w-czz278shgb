@@ -1,7 +1,7 @@
 // Zero-dependency Offline-First Service Worker for Mind Over Mood Local CBT Studio
 // Caches all core app assets on install so iOS Home Screen / Safari launches 100% offline.
 
-const CACHE_NAME = 'mom-local-cbt-v4';
+const CACHE_NAME = 'mom-local-cbt-v5';
 const PRECACHE_URLS = [
   './',
   './index.html',
