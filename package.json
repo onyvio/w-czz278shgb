@@ -1,0 +1,12 @@
+{
+  "name": "mind-over-mood-local-worksheets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "100% local offline CBT worksheet webapp based on Mind Over Mood (2nd Edition) with guided situation prompts and native DOCX & PDF export",
+  "scripts": {
+    "build": "node scripts/build-singlefile.mjs",
+    "serve": "python3 -m http.server 8080",
+    "serve:dist": "python3 -m http.server 8080 --directory dist"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Mind Over Mood — Local CBT Worksheet Studio",
+  "short_name": "Mind Over Mood",
+  "description": "100% local, offline CBT worksheet studio based on Mind Over Mood, Second Edition, with guided situation prompts and native DOCX & PDF export.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F3EC",
+  "theme_color": "#2D6A5B",
+  "categories": ["health", "lifestyle", "productivity", "medical"],
+  "icons": [
+    {
+      "src": "./icons/apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
