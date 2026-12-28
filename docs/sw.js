@@ -1,7 +1,7 @@
 // Zero-dependency Offline-First Service Worker for Mind Over Mood Local CBT Studio
 // Caches all core app assets on install so iOS Home Screen / Safari launches 100% offline.
 
-const CACHE_NAME = 'mom-local-cbt-v5';
+const CACHE_NAME = 'mom-local-cbt-v6';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -36,18 +36,23 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first with background refresh for same-origin static assets
+  // Cache-first with safe offline/error fallback and background cache refresh
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(req)
         .then((res) => {
           if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            return res;
+          }
+          if (cached) return cached;
+          if (req.mode === 'navigate') {
+            return caches.match('./index.html').then((idx) => idx || res);
           }
           return res;
         })
-        .catch(() => cached || caches.match('./index.html'));
+        .catch(() => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined));
 
       return cached || networkFetch;
     })
